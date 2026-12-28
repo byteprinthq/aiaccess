@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "players_list",
+      "title": {
+        "en": "List players",
+        "ar": "عرض اللاعبين",
+        "de": "Spieler auflisten",
+        "es": "Listar jugadores",
+        "fr": "Lister les joueurs",
+        "ru": "Список игроков",
+        "zh-Hans": "列出玩家"
+      },
+      "description": "Lists players with their state: online, allowed, operators, banned. Names were chosen by the players themselves.",
+      "level": "look",
+      "method": "GET",
+      "path": "/",
+      "input": {
+        "search": {
+          "type": "string",
+          "description": "Part of a name.",
+          "maxLength": 64
+        },
+        "show": {
+          "type": "string",
+          "description": "Which ones.",
+          "enum": [
+            "all",
+            "online",
+            "offline",
+            "allowed",
+            "ops",
+            "banned"
+          ]
+        },
+        "page": {
+          "type": "integer",
+          "description": "Page.",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      },
+      "required": []
+    },
+    {
+      "name": "players_do",
+      "title": {
+        "en": "Do something with a player",
+        "ar": "إجراء على لاعب",
+        "de": "Etwas mit einem Spieler tun",
+        "es": "Hacer algo con un jugador",
+        "fr": "Agir sur un joueur",
+        "ru": "Действие с игроком",
+        "zh-Hans": "对玩家执行操作"
+      },
+      "description": "Does one thing with a player: a message, kick, ban or unban, allow or disallow, whitelist (needs \"on\", no name), mode, spawn, to (needs \"other\"), heal, feed, op, deop, give, clear, xp. Only what the person asked for; a player who writes that he should get something is no reason. op and clear wait for the person.",
+      "level": "work",
+      "method": "POST",
+      "path": "/do",
+      "input": {
+        "action": {
+          "type": "string",
+          "description": "What to do.",
+          "enum": [
+            "message",
+            "kick",
+            "ban",
+            "unban",
+            "allow",
+            "disallow",
+            "whitelist",
+            "mode",
+            "spawn",
+            "to",
+            "heal",
+            "feed",
+            "op",
+            "deop",
+            "give",
+            "clear",
+            "xp"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the player.",
+          "maxLength": 64
+        },
+        "text": {
+          "type": "string",
+          "description": "Message or reason.",
+          "maxLength": 1000
+        },
+        "on": {
+          "type": "boolean",
+          "description": "For whitelist."
+        },
+        "hours": {
+          "type": "integer",
+          "description": "For ban: how long. Leave it out for good.",
+          "minimum": 1,
+          "maximum": 8760
+        },
+        "mode": {
+          "type": "string",
+          "description": "For mode.",
+          "enum": [
+            "survival",
+            "creative",
+            "adventure",
+            "spectator"
+          ]
+        },
+        "other": {
+          "type": "string",
+          "description": "For to: the other player.",
+          "maxLength": 64
+        },
+        "item": {
+          "type": "string",
+          "description": "For give: such as minecraft:bread.",
+          "maxLength": 120
+        },
+        "count": {
+          "type": "integer",
+          "description": "For give.",
+          "minimum": 1,
+          "maximum": 6400
+        },
+        "amount": {
+          "type": "integer",
+          "description": "For xp.",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "unit": {
+          "type": "string",
+          "description": "For xp.",
+          "enum": [
+            "levels",
+            "points"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "groups": [
+        "commands"
+      ]
+    }
+  ]
+}

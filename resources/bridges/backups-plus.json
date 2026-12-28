@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "backups_plus_list",
+      "title": {
+        "en": "List the backups of Backups Plus",
+        "ar": "عرض نسخ Backups Plus",
+        "de": "Backups von Backups Plus auflisten",
+        "es": "Listar copias de Backups Plus",
+        "fr": "Lister les sauvegardes de Backups Plus",
+        "ru": "Список копий Backups Plus",
+        "zh-Hans": "列出 Backups Plus 的备份"
+      },
+      "description": "Lists the backups that lie outside the server, the plan and what is running.",
+      "level": "look",
+      "method": "GET",
+      "path": "/",
+      "input": {},
+      "required": [],
+      "raw": [
+        "id"
+      ]
+    },
+    {
+      "name": "backups_plus_make",
+      "title": {
+        "en": "Make a backup with Backups Plus",
+        "ar": "صنع نسخة بواسطة Backups Plus",
+        "de": "Ein Backup mit Backups Plus machen",
+        "es": "Hacer una copia con Backups Plus",
+        "fr": "Faire une sauvegarde avec Backups Plus",
+        "ru": "Сделать копию через Backups Plus",
+        "zh-Hans": "使用 Backups Plus 创建备份"
+      },
+      "description": "Starts a backup to the place outside the server. Ask backups_plus_list how it stands.",
+      "level": "work",
+      "method": "POST",
+      "path": "/",
+      "input": {
+        "note": {
+          "type": "string",
+          "description": "A note for the person.",
+          "maxLength": 200
+        }
+      },
+      "required": [],
+      "groups": [
+        "backups"
+      ]
+    },
+    {
+      "name": "backups_plus_beside",
+      "title": {
+        "en": "Bring files back beside the others",
+        "ar": "استعادة ملفات بجانب الأخرى",
+        "de": "Dateien daneben zurückholen",
+        "es": "Recuperar archivos al lado",
+        "fr": "Récupérer des fichiers à côté",
+        "ru": "Вернуть файлы рядом с другими",
+        "zh-Hans": "在旁边恢复文件"
+      },
+      "description": "Brings files of a backup back into a folder of their own. Nothing is replaced.",
+      "level": "work",
+      "method": "POST",
+      "path": "/{backup}/restore",
+      "input": {
+        "backup": {
+          "type": "integer",
+          "description": "The id from backups_plus_list.",
+          "minimum": 1,
+          "maximum": 2000000000
+        },
+        "paths": {
+          "type": "array",
+          "description": "Files or folders of the backup.",
+          "items": {
+            "type": "string",
+            "description": "Path.",
+            "maxLength": 4000
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "backup",
+        "paths"
+      ],
+      "groups": [
+        "files"
+      ],
+      "paths": [
+        "paths"
+      ],
+      "fixed": {
+        "how": "beside",
+        "stop": false,
+        "start": false,
+        "safety": false,
+        "databases": []
+      }
+    },
+    {
+      "name": "backups_plus_restore",
+      "title": {
+        "en": "Bring a backup back",
+        "ar": "استعادة نسخة احتياطية",
+        "de": "Ein Backup zurückspielen",
+        "es": "Restaurar una copia",
+        "fr": "Restaurer une sauvegarde",
+        "ru": "Восстановить копию",
+        "zh-Hans": "恢复备份"
+      },
+      "description": "Brings files of a backup back over those that are there now, or everything if \"paths\" is empty. The server is stopped for it and a backup is made first.",
+      "level": "everything",
+      "method": "POST",
+      "path": "/{backup}/restore",
+      "input": {
+        "backup": {
+          "type": "integer",
+          "description": "The id from backups_plus_list.",
+          "minimum": 1,
+          "maximum": 2000000000
+        },
+        "paths": {
+          "type": "array",
+          "description": "Files or folders, empty for everything.",
+          "items": {
+            "type": "string",
+            "description": "Path.",
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "start": {
+          "type": "boolean",
+          "description": "Whether the server is started afterwards."
+        }
+      },
+      "required": [
+        "backup",
+        "paths",
+        "start"
+      ],
+      "groups": [
+        "restore"
+      ],
+      "paths": [
+        "paths"
+      ],
+      "fixed": {
+        "how": "over",
+        "stop": true,
+        "safety": true,
+        "databases": []
+      }
+    }
+  ]
+}

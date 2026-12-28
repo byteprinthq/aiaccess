@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "worlds_list",
+      "title": {
+        "en": "List worlds",
+        "ar": "عرض العوالم",
+        "de": "Welten auflisten",
+        "es": "Listar mundos",
+        "fr": "Lister les mondes",
+        "ru": "Список миров",
+        "zh-Hans": "列出世界"
+      },
+      "description": "Lists the worlds of the server, which one is played and what is running.",
+      "level": "look",
+      "method": "GET",
+      "path": "/",
+      "input": {},
+      "required": []
+    },
+    {
+      "name": "worlds_create",
+      "title": {
+        "en": "Make a new world",
+        "ar": "إنشاء عالم جديد",
+        "de": "Eine neue Welt erstellen",
+        "es": "Crear un mundo nuevo",
+        "fr": "Créer un nouveau monde",
+        "ru": "Создать новый мир",
+        "zh-Hans": "创建新世界"
+      },
+      "description": "Makes a new world and switches to it. The old world stays and can be played again with worlds_switch. The server has to be stopped or is stopped for it.",
+      "level": "work",
+      "method": "POST",
+      "path": "/create",
+      "input": {
+        "name": {
+          "type": "string",
+          "description": "Name of the folder: letters, digits, _ and -.",
+          "maxLength": 60
+        },
+        "seed": {
+          "type": "string",
+          "description": "Seed.",
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "description": "Kind of the world: normal, flat, large or amplified.",
+          "maxLength": 40
+        },
+        "structures": {
+          "type": "boolean",
+          "description": "Villages and other structures."
+        },
+        "hardcore": {
+          "type": "boolean",
+          "description": "Hardcore."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Difficulty.",
+          "enum": [
+            "peaceful",
+            "easy",
+            "normal",
+            "hard"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Game mode.",
+          "enum": [
+            "survival",
+            "creative",
+            "adventure",
+            "spectator"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "structures",
+        "hardcore"
+      ],
+      "groups": [
+        "files",
+        "power"
+      ],
+      "about": [
+        "name"
+      ]
+    },
+    {
+      "name": "worlds_switch",
+      "title": {
+        "en": "Play another world",
+        "ar": "تشغيل عالم آخر",
+        "de": "Eine andere Welt spielen",
+        "es": "Jugar otro mundo",
+        "fr": "Jouer un autre monde",
+        "ru": "Включить другой мир",
+        "zh-Hans": "切换到其他世界"
+      },
+      "description": "Plays another world that is there already. The world of now stays.",
+      "level": "work",
+      "method": "POST",
+      "path": "/switch",
+      "input": {
+        "world": {
+          "type": "string",
+          "description": "The folder of the world from worlds_list.",
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "world"
+      ],
+      "groups": [
+        "files",
+        "power"
+      ],
+      "paths": [
+        "world"
+      ]
+    }
+  ]
+}

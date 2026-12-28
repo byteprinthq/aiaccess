@@ -1,0 +1,70 @@
+{
+  "id": "aiaccess",
+  "name": "AI access",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Claude Code or another AI program works on your servers, with your rights, a level you choose and a list of every step.",
+  "keywords": [
+    "mcp",
+    "ai",
+    "claude",
+    "assistant",
+    "automation"
+  ],
+  "provider": "AiAccess\\AiAccessProvider",
+  "autoload": {
+    "AiAccess\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.4",
+    "sdk": "^2.0"
+  },
+  "routes": {
+    "root": [
+      "mcp"
+    ]
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "aiax",
+    "screens": [
+      {
+        "id": "account",
+        "area": "account",
+        "path": "aiaccess",
+        "nav": {
+          "label": "AI access",
+          "icon": "cable",
+          "order": 60
+        }
+      },
+      {
+        "id": "main",
+        "area": "server",
+        "path": "aiaccess",
+        "when": {
+          "runtime": true
+        },
+        "nav": {
+          "label": "AI access",
+          "icon": "cable",
+          "order": 58
+        }
+      },
+      {
+        "id": "owner",
+        "area": "admin",
+        "path": "aiaccess",
+        "nav": {
+          "label": "AI access",
+          "icon": "cable",
+          "order": 61
+        }
+      }
+    ]
+  }
+}

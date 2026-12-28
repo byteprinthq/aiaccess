@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "logs_check",
+      "title": {
+        "en": "Look for known faults in the logs",
+        "ar": "البحث عن أعطال معروفة في السجلات",
+        "de": "Bekannte Fehler in den Logs suchen",
+        "es": "Buscar fallos conocidos en los registros",
+        "fr": "Chercher des erreurs connues dans les journaux",
+        "ru": "Искать известные ошибки в журналах",
+        "zh-Hans": "在日志中查找已知故障"
+      },
+      "description": "Reads the newest logs and the console and names known faults with their cause and the way out. Use this first when a server does not start or stops by itself. \"repairs\" lists repairs that can be made with logs_repair.",
+      "level": "look",
+      "method": "GET",
+      "path": "/check",
+      "input": {
+        "path": {
+          "type": "string",
+          "description": "One log to look at, such as logs/latest.log. Leave it out for the newest ones.",
+          "maxLength": 1000
+        }
+      },
+      "required": [],
+      "groups": [
+        "console",
+        "files_read"
+      ],
+      "paths": [
+        "path"
+      ],
+      "raw": [
+        "key"
+      ],
+      "shows": [
+        "found",
+        "errors",
+        "looked",
+        "state"
+      ],
+      "about": [
+        "path"
+      ]
+    },
+    {
+      "name": "logs_repair",
+      "title": {
+        "en": "Repair a known fault",
+        "ar": "إصلاح عطل معروف",
+        "de": "Einen bekannten Fehler beheben",
+        "es": "Reparar un fallo conocido",
+        "fr": "Réparer une erreur connue",
+        "ru": "Исправить известную ошибку",
+        "zh-Hans": "修复已知故障"
+      },
+      "description": "Makes one repair that logs_check offered. Give its \"key\" exactly as it was shown. What was there before is kept. After a repair start the server and look at the console.",
+      "level": "work",
+      "method": "POST",
+      "path": "/repairs",
+      "input": {
+        "key": {
+          "type": "string",
+          "description": "The key of the repair from logs_check, unchanged.",
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "groups": [
+        "files"
+      ],
+      "about": [],
+      "undo": {
+        "path": "/repairs/{result.repair.id}/back"
+      }
+    }
+  ]
+}

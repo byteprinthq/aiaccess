@@ -1,0 +1,109 @@
+/* Your classes start with aiax: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(aiax);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(aiax);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+.aiax-page, .aiax-form, .aiax-copy {
+    /* Text of the second rank. The panel's own quiet colour is too pale for small letters in some themes. */
+    --aiax-quiet: color-mix(in srgb, var(--foreground) 82%, var(--card));
+    --aiax-bad: oklch(from var(--foreground) calc(0.34 + l * 0.6) 0.15 27);
+    --aiax-wait: oklch(from var(--foreground) calc(0.34 + l * 0.6) 0.12 75);
+    --aiax-good: oklch(from var(--foreground) calc(0.34 + l * 0.6) 0.13 150);
+}
+.aiax-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: start; }
+.aiax-page :is(button, h1, h2, h3, label, legend, summary), .aiax-form :is(button, label, legend, summary) { text-transform: none; letter-spacing: normal; }
+.aiax-page :is(p, h3, li) { overflow-wrap: anywhere; }
+.aiax-quiet { color: var(--aiax-quiet); font-size: 14px; line-height: 1.5; }
+.aiax-small { font-size: 13px; }
+:is(.aiax-page, .aiax-form) :is(button, a, summary, pre):focus-visible, .aiax-pick:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.aiax-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--card-foreground); }
+.aiax-box > header { display: grid; gap: 4px; }
+.aiax-box > header.aiax-with { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.aiax-box h2 { font-size: 16px; font-weight: 600; }
+.aiax-box h3 { font-size: 15px; font-weight: 600; }
+.aiax-waits { border-color: var(--aiax-wait); }
+.aiax-waits > ul { display: grid; gap: 16px; }
+.aiax-waits > ul > li { display: grid; gap: 12px; padding-block-start: 16px; border-block-start: 1px solid var(--border); animation: aiax-rise 180ms ease-out; }
+.aiax-head { display: grid; gap: 2px; }
+.aiax-ends { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.aiax-page button:not([role='switch']) { min-height: 40px; }
+
+.aiax-fields { display: grid; gap: 8px; font-size: 13px; }
+.aiax-fields > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.aiax-fields :is(dt, dd) { justify-self: start; min-width: 0; max-width: 100%; }
+.aiax-fields dt { color: var(--aiax-quiet); text-align: start; overflow-wrap: anywhere; }
+.aiax-box pre, .aiax-copy pre { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+.aiax-fields pre { max-height: 240px; overflow: auto; }
+.aiax-detail { display: grid; gap: 12px; padding-block: 4px 14px; padding-inline-start: 20px; animation: aiax-rise 160ms ease-out; }
+.aiax-detail > pre { max-height: 320px; overflow: auto; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+
+.aiax-dot { flex: 0 0 auto; display: inline-block; width: 8px; height: 8px; margin-block-start: 7px; border-radius: 4px; background: var(--aiax-quiet); }
+.aiax-dot[data-tone='good'] { background: var(--aiax-good); }
+.aiax-dot[data-tone='wait'] { background: var(--aiax-wait); }
+.aiax-dot[data-tone='bad'] { background: var(--aiax-bad); }
+.aiax-dot[data-tone='busy'] { background: var(--primary); animation: aiax-pulse 1.2s ease-in-out infinite; }
+.aiax-rows > li + li { border-block-start: 1px solid var(--border); }
+.aiax-row { display: flex; align-items: flex-start; gap: 12px; padding-block: 10px; }
+.aiax-what { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 14px; }
+.aiax-about { font-family: var(--font-mono); font-size: 13px; color: var(--aiax-quiet); }
+.aiax-what b { font-weight: 600; }
+.aiax-acts { flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 14px; }
+.aiax-acts button { min-height: 40px; }
+.aiax-link { min-height: 40px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: opacity 140ms ease-out, transform 140ms ease-out; }
+a.aiax-link { display: inline-flex; align-items: center; }
+.aiax-link:hover { opacity: 0.75; }
+.aiax-link:active { transform: scale(0.97); }
+.aiax-link:disabled { opacity: 0.5; cursor: default; }
+.aiax-empty { color: var(--aiax-quiet); font-size: 14px; }
+.aiax-problem { display: grid; justify-items: start; gap: 12px; }
+
+.aiax-tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; border-block-end: 1px solid var(--border); }
+.aiax-tabs button { min-height: 40px; margin-block-end: -1px; border-block-end: 2px solid transparent; color: var(--aiax-quiet); font-size: 14px; cursor: pointer; transition: border-color 140ms ease-out, color 140ms ease-out; }
+.aiax-tabs button:hover { color: var(--foreground); }
+.aiax-tabs button[aria-selected='true'] { border-color: var(--primary); color: var(--foreground); font-weight: 600; }
+.aiax-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: start; font-size: 14px; line-height: 1.5; }
+ol.aiax-steps { list-style: decimal; padding-inline-start: 20px; justify-items: stretch; }
+.aiax-steps li { padding-inline-start: 4px; }
+.aiax-steps li > * + * { margin-block-start: 8px; }
+.aiax-steps code, .aiax-form code { font-family: var(--font-mono); font-size: 13px; }
+.aiax-copy { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.aiax-copy pre { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; user-select: all; }
+.aiax-copy button { flex: 0 0 auto; min-height: 40px; }
+
+.aiax-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; text-align: start; font-size: 14px; }
+.aiax-form fieldset { display: grid; gap: 8px; min-width: 0; }
+.aiax-form legend, .aiax-field > label { font-weight: 600; margin-block-end: 6px; }
+.aiax-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.aiax-field > label { margin: 0; }
+.aiax-field textarea[dir='ltr'] { font-family: var(--font-mono); font-size: 13px; }
+.aiax-pick { display: block; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: border-color 140ms ease-out; }
+.aiax-pick:hover { border-color: color-mix(in srgb, var(--primary) 50%, var(--border)); }
+.aiax-pick:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.aiax-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.aiax-pick span, .aiax-switch > span { display: grid; gap: 2px; }
+.aiax-pick b, .aiax-switch b { font-weight: 600; }
+.aiax-pick small, .aiax-switch small { color: var(--aiax-quiet); font-size: 13px; line-height: 1.5; }
+.aiax-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 0 16px; max-height: 260px; overflow: auto; }
+.aiax-ticks label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.aiax-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+.aiax-page summary, .aiax-form summary { min-height: 40px; padding-block: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.aiax-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.aiax-mind { display: grid; gap: 10px; padding-inline-start: 14px; border-inline-start: 2px solid var(--aiax-wait); }
+.aiax-search { display: flex; gap: 8px; max-width: 420px; margin-block-start: 8px; }
+.aiax-offers { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.aiax-people li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+@keyframes aiax-rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes aiax-pulse { 50% { opacity: 0.35; } }
+@media (max-width: 600px) {
+    .aiax-box { padding: 16px; }
+    .aiax-fields > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .aiax-row { flex-wrap: wrap; }
+    .aiax-acts { flex-basis: 100%; justify-content: flex-start; padding-inline-start: 20px; }
+    .aiax-copy { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aiax-page *, .aiax-form * { animation: none !important; transition: none !important; }
+}

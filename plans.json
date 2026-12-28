@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "games": "all",
+    "closing": "stays",
+    "limits": {
+        "work": {
+            "type": "switch",
+            "default": true
+        },
+        "everything": {
+            "type": "switch",
+            "default": true
+        }
+    }
+}

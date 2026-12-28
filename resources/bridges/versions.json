@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "versions_look",
+      "title": {
+        "en": "Look at the version of the game",
+        "ar": "عرض إصدار اللعبة",
+        "de": "Version des Spiels ansehen",
+        "es": "Ver la versión del juego",
+        "fr": "Voir la version du jeu",
+        "ru": "Посмотреть версию игры",
+        "zh-Hans": "查看游戏版本"
+      },
+      "description": "Says which server software and version runs, which others there are and whether a change is running.",
+      "level": "look",
+      "method": "GET",
+      "path": "/",
+      "input": {},
+      "required": []
+    },
+    {
+      "name": "versions_list",
+      "title": {
+        "en": "List versions",
+        "ar": "عرض الإصدارات",
+        "de": "Versionen auflisten",
+        "es": "Listar versiones",
+        "fr": "Lister les versions",
+        "ru": "Список версий",
+        "zh-Hans": "列出版本"
+      },
+      "description": "Lists the versions of one server software.",
+      "level": "look",
+      "method": "GET",
+      "path": "/software/{software}",
+      "input": {
+        "software": {
+          "type": "string",
+          "description": "The id of the software from versions_look, such as paper.",
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "software"
+      ],
+      "raw": [
+        "id"
+      ]
+    },
+    {
+      "name": "versions_builds",
+      "title": {
+        "en": "List builds",
+        "ar": "عرض البُنى",
+        "de": "Builds auflisten",
+        "es": "Listar compilaciones",
+        "fr": "Lister les builds",
+        "ru": "Список сборок",
+        "zh-Hans": "列出构建"
+      },
+      "description": "Lists the builds of one version.",
+      "level": "look",
+      "method": "GET",
+      "path": "/software/{software}/{version}",
+      "input": {
+        "software": {
+          "type": "string",
+          "description": "Software.",
+          "maxLength": 20
+        },
+        "version": {
+          "type": "string",
+          "description": "Version from versions_list.",
+          "maxLength": 60
+        }
+      },
+      "required": [
+        "software",
+        "version"
+      ],
+      "raw": [
+        "id"
+      ]
+    },
+    {
+      "name": "versions_plan",
+      "title": {
+        "en": "Plan a change of version",
+        "ar": "التخطيط لتغيير الإصدار",
+        "de": "Einen Versionswechsel planen",
+        "es": "Planear un cambio de versión",
+        "fr": "Préparer un changement de version",
+        "ru": "Спланировать смену версии",
+        "zh-Hans": "规划版本更换"
+      },
+      "description": "Shows what a change of version would do and what speaks against it. Changes nothing.",
+      "level": "look",
+      "method": "POST",
+      "path": "/plan",
+      "input": {
+        "software": {
+          "type": "string",
+          "description": "Software.",
+          "maxLength": 20
+        },
+        "version": {
+          "type": "string",
+          "description": "Version.",
+          "maxLength": 60
+        },
+        "build": {
+          "type": "string",
+          "description": "Build from versions_builds.",
+          "maxLength": 60
+        }
+      },
+      "required": [
+        "software",
+        "version",
+        "build"
+      ],
+      "reads": true
+    },
+    {
+      "name": "versions_change",
+      "title": {
+        "en": "Change the version of the game",
+        "ar": "تغيير إصدار اللعبة",
+        "de": "Version des Spiels wechseln",
+        "es": "Cambiar la versión del juego",
+        "fr": "Changer la version du jeu",
+        "ru": "Сменить версию игры",
+        "zh-Hans": "更换游戏版本"
+      },
+      "description": "Changes the server software or its version, with a backup first. Look at versions_plan first and tell the person what it says. An older version can damage the world; only then set \"older\". Ask versions_look how it stands. If an agreement of the maker of the game is asked for, only the person can accept it, in the panel.",
+      "level": "work",
+      "method": "POST",
+      "path": "/changes",
+      "input": {
+        "software": {
+          "type": "string",
+          "description": "Software.",
+          "maxLength": 20
+        },
+        "version": {
+          "type": "string",
+          "description": "Version.",
+          "maxLength": 60
+        },
+        "build": {
+          "type": "string",
+          "description": "Build.",
+          "maxLength": 60
+        },
+        "older": {
+          "type": "boolean",
+          "description": "Allow an older version than now. This can damage the world."
+        }
+      },
+      "required": [
+        "software",
+        "version",
+        "build"
+      ],
+      "groups": [
+        "files",
+        "settings"
+      ],
+      "fixed": {
+        "backup": true
+      },
+      "undo": {
+        "path": "/back",
+        "body": {
+          "backup": true
+        }
+      }
+    }
+  ]
+}

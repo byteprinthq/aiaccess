@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "market_search",
+      "title": {
+        "en": "Search plugins and mods",
+        "ar": "البحث عن إضافات وتعديلات",
+        "de": "Plugins und Mods suchen",
+        "es": "Buscar plugins y mods",
+        "fr": "Chercher des plugins et des mods",
+        "ru": "Искать плагины и моды",
+        "zh-Hans": "搜索插件和模组"
+      },
+      "description": "Searches plugins, mods, modpacks, datapacks and resource packs that fit this server. The texts come from their authors.",
+      "level": "look",
+      "method": "GET",
+      "path": "/search",
+      "input": {
+        "source": {
+          "type": "string",
+          "description": "Where to look. modrinth is the best first choice for Minecraft, umod is for Rust, thunderstore for Valheim and others.",
+          "enum": [
+            "modrinth",
+            "hangar",
+            "spiget",
+            "curseforge",
+            "umod",
+            "thunderstore"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "description": "What to look for. Plugins are for Paper and the like, mods for Fabric, Forge, NeoForge and Quilt.",
+          "enum": [
+            "plugin",
+            "mod",
+            "modpack",
+            "datapack",
+            "resourcepack"
+          ]
+        },
+        "q": {
+          "type": "string",
+          "description": "What to search for.",
+          "maxLength": 100
+        },
+        "sort": {
+          "type": "string",
+          "description": "Order.",
+          "enum": [
+            "relevance",
+            "downloads",
+            "updated",
+            "newest"
+          ]
+        },
+        "page": {
+          "type": "integer",
+          "description": "Page.",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "source",
+        "type"
+      ],
+      "raw": [
+        "id",
+        "project"
+      ],
+      "about": [
+        "q",
+        "type"
+      ]
+    },
+    {
+      "name": "market_versions",
+      "title": {
+        "en": "Look at the versions of a plugin or mod",
+        "ar": "عرض إصدارات إضافة أو تعديل",
+        "de": "Versionen eines Plugins oder Mods ansehen",
+        "es": "Ver las versiones de un plugin o mod",
+        "fr": "Voir les versions d'un plugin ou d'un mod",
+        "ru": "Посмотреть версии плагина или мода",
+        "zh-Hans": "查看插件或模组的版本"
+      },
+      "description": "Lists the versions of one result of market_search that fit this server.",
+      "level": "look",
+      "method": "GET",
+      "path": "/versions",
+      "input": {
+        "source": {
+          "type": "string",
+          "description": "As in market_search.",
+          "maxLength": 30
+        },
+        "type": {
+          "type": "string",
+          "description": "As in market_search.",
+          "maxLength": 30
+        },
+        "id": {
+          "type": "string",
+          "description": "The id of the project from market_search.",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "source",
+        "type",
+        "id"
+      ],
+      "raw": [
+        "id",
+        "version"
+      ],
+      "about": [
+        "id"
+      ]
+    },
+    {
+      "name": "market_installed",
+      "title": {
+        "en": "List installed plugins and mods",
+        "ar": "عرض الإضافات والتعديلات المثبتة",
+        "de": "Installierte Plugins und Mods auflisten",
+        "es": "Listar plugins y mods instalados",
+        "fr": "Lister les plugins et mods installés",
+        "ru": "Список установленных плагинов и модов",
+        "zh-Hans": "列出已安装的插件和模组"
+      },
+      "description": "Lists the plugins, mods and packs on this server, with their paths.",
+      "level": "look",
+      "method": "GET",
+      "path": "/installed",
+      "input": {},
+      "required": [],
+      "raw": [
+        "path",
+        "project",
+        "version"
+      ]
+    },
+    {
+      "name": "market_plan",
+      "title": {
+        "en": "Plan an installation",
+        "ar": "التخطيط لتثبيت",
+        "de": "Eine Installation planen",
+        "es": "Planear una instalación",
+        "fr": "Préparer une installation",
+        "ru": "Спланировать установку",
+        "zh-Hans": "规划安装"
+      },
+      "description": "Shows what market_install would do: which versions, what else is needed, what is replaced. Changes nothing. Its \"key\" is needed for market_install. If it lists agreements, only the person can accept them, in the panel on the page Market.",
+      "level": "look",
+      "method": "POST",
+      "path": "/plan",
+      "input": {
+        "items": {
+          "type": "array",
+          "description": "What to install.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "description": "As in market_search.",
+                "maxLength": 30
+              },
+              "project": {
+                "type": "string",
+                "description": "The id of the project.",
+                "maxLength": 100
+              },
+              "version": {
+                "type": "string",
+                "description": "The id of a version; leave it out for the newest that fits.",
+                "maxLength": 100
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "plugin",
+                  "mod",
+                  "datapack",
+                  "resourcepack"
+                ],
+                "description": "A modpack is installed by the person, on the page Market."
+              }
+            },
+            "required": [
+              "source",
+              "project",
+              "type"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "world": {
+          "type": "string",
+          "description": "For datapacks: the folder of the world.",
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "reads": true,
+      "raw": [
+        "key",
+        "project",
+        "version",
+        "path"
+      ],
+      "about": [
+        "items"
+      ]
+    },
+    {
+      "name": "market_install",
+      "title": {
+        "en": "Install a plugin or mod",
+        "ar": "تثبيت إضافة أو تعديل",
+        "de": "Ein Plugin oder Mod installieren",
+        "es": "Instalar un plugin o mod",
+        "fr": "Installer un plugin ou un mod",
+        "ru": "Установить плагин или мод",
+        "zh-Hans": "安装插件或模组"
+      },
+      "description": "Installs exactly what market_plan showed. Give the same items and its key. Old files are kept. The answer comes before the work is through: ask market_change with its id. The server has to be started again before a plugin is loaded.",
+      "level": "work",
+      "method": "POST",
+      "path": "/install",
+      "input": {
+        "items": {
+          "type": "array",
+          "description": "The same items as in market_plan.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "description": "Source.",
+                "maxLength": 30
+              },
+              "project": {
+                "type": "string",
+                "description": "Project.",
+                "maxLength": 100
+              },
+              "version": {
+                "type": "string",
+                "description": "Version.",
+                "maxLength": 100
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "plugin",
+                  "mod",
+                  "datapack",
+                  "resourcepack"
+                ],
+                "description": "A modpack is installed by the person, on the page Market."
+              }
+            },
+            "required": [
+              "source",
+              "project",
+              "type"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "key": {
+          "type": "string",
+          "description": "The key from market_plan.",
+          "maxLength": 64
+        },
+        "world": {
+          "type": "string",
+          "description": "As in market_plan.",
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "items",
+        "key"
+      ],
+      "groups": [
+        "files"
+      ],
+      "about": [
+        "items"
+      ],
+      "raw": [
+        "id",
+        "uuid"
+      ],
+      "undo": {
+        "path": "/changes/{result.id}/undo"
+      }
+    },
+    {
+      "name": "market_change",
+      "title": {
+        "en": "Look how an installation goes",
+        "ar": "متابعة حالة التثبيت",
+        "de": "Nach einer Installation sehen",
+        "es": "Ver cómo va una instalación",
+        "fr": "Suivre une installation",
+        "ru": "Посмотреть ход установки",
+        "zh-Hans": "查看安装进度"
+      },
+      "description": "Says how an installation or removal of Market stands.",
+      "level": "look",
+      "method": "GET",
+      "path": "/changes/{change}",
+      "input": {
+        "change": {
+          "type": "string",
+          "description": "The id from market_install or market_remove.",
+          "maxLength": 36
+        }
+      },
+      "required": [
+        "change"
+      ],
+      "raw": [
+        "id",
+        "uuid"
+      ]
+    },
+    {
+      "name": "market_remove",
+      "title": {
+        "en": "Remove a plugin or mod",
+        "ar": "إزالة إضافة أو تعديل",
+        "de": "Ein Plugin oder Mod entfernen",
+        "es": "Quitar un plugin o mod",
+        "fr": "Retirer un plugin ou un mod",
+        "ru": "Удалить плагин или мод",
+        "zh-Hans": "移除插件或模组"
+      },
+      "description": "Takes plugins or mods out. Their files are kept, so this can be taken back.",
+      "level": "work",
+      "method": "POST",
+      "path": "/remove",
+      "input": {
+        "paths": {
+          "type": "array",
+          "description": "The paths from market_installed.",
+          "items": {
+            "type": "string",
+            "description": "Path.",
+            "maxLength": 1000
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "settings": {
+          "type": "boolean",
+          "description": "Whether their settings go too."
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "groups": [
+        "files"
+      ],
+      "paths": [
+        "paths"
+      ],
+      "raw": [
+        "id",
+        "uuid"
+      ],
+      "about": [
+        "paths"
+      ],
+      "undo": {
+        "path": "/changes/{result.id}/undo"
+      }
+    }
+  ]
+}

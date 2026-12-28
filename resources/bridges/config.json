@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "config_files",
+      "title": {
+        "en": "List settings files",
+        "ar": "عرض ملفات الإعدادات",
+        "de": "Einstellungsdateien auflisten",
+        "es": "Listar archivos de ajustes",
+        "fr": "Lister les fichiers de réglages",
+        "ru": "Список файлов настроек",
+        "zh-Hans": "列出设置文件"
+      },
+      "description": "Lists the settings files of the game this panel knows by name, with their game and path.",
+      "level": "look",
+      "method": "GET",
+      "path": "/",
+      "input": {},
+      "required": [],
+      "groups": [
+        "files_read"
+      ],
+      "raw": [
+        "game",
+        "path"
+      ],
+      "shows": [
+        "files"
+      ]
+    },
+    {
+      "name": "config_read",
+      "title": {
+        "en": "Read settings by name",
+        "ar": "قراءة الإعدادات بالاسم",
+        "de": "Einstellungen mit Namen lesen",
+        "es": "Leer ajustes por nombre",
+        "fr": "Lire les réglages par nom",
+        "ru": "Прочитать настройки по именам",
+        "zh-Hans": "按名称读取设置"
+      },
+      "description": "Reads one settings file as fields with names, allowed values and explanations. Better than read_file for settings. Its \"hash\" is needed for config_change.",
+      "level": "look",
+      "method": "GET",
+      "path": "/file",
+      "input": {
+        "game": {
+          "type": "string",
+          "description": "From config_files.",
+          "maxLength": 60
+        },
+        "path": {
+          "type": "string",
+          "description": "From config_files.",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "game",
+        "path"
+      ],
+      "groups": [
+        "files_read"
+      ],
+      "paths": [
+        "path"
+      ],
+      "raw": [
+        "hash",
+        "key",
+        "game",
+        "path"
+      ],
+      "about": [
+        "path"
+      ]
+    },
+    {
+      "name": "config_change",
+      "title": {
+        "en": "Change settings by name",
+        "ar": "تغيير الإعدادات بالاسم",
+        "de": "Einstellungen mit Namen ändern",
+        "es": "Cambiar ajustes por nombre",
+        "fr": "Changer des réglages par nom",
+        "ru": "Изменить настройки по именам",
+        "zh-Hans": "按名称更改设置"
+      },
+      "description": "Changes fields of one settings file. Give the hash of config_read and only the fields that change. The old file is kept. Most games read settings only when they start.",
+      "level": "work",
+      "method": "PUT",
+      "path": "/file",
+      "input": {
+        "game": {
+          "type": "string",
+          "description": "As in config_read.",
+          "maxLength": 60
+        },
+        "path": {
+          "type": "string",
+          "description": "As in config_read.",
+          "maxLength": 1000
+        },
+        "hash": {
+          "type": "string",
+          "description": "The hash from config_read.",
+          "maxLength": 64
+        },
+        "values": {
+          "type": "array",
+          "description": "The fields to change.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "The key of the field.",
+                "maxLength": 400
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 8000,
+                "description": "The new value as text, such as \"6\" or \"true\"."
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "game",
+        "path",
+        "hash",
+        "values"
+      ],
+      "groups": [
+        "files"
+      ],
+      "paths": [
+        "path"
+      ],
+      "raw": [
+        "hash",
+        "key",
+        "game",
+        "path"
+      ],
+      "shows": [
+        "hash",
+        "path"
+      ],
+      "about": [
+        "path",
+        "values"
+      ],
+      "undo": {
+        "changed": [
+          "result.hash",
+          "input.hash"
+        ],
+        "look": {
+          "path": "/versions",
+          "query": {
+            "game": "{input.game}",
+            "path": "{input.path}"
+          }
+        },
+        "path": "/versions/{look.versions.0.id}/back",
+        "body": {
+          "game": "{input.game}",
+          "path": "{input.path}",
+          "hash": "{result.hash}"
+        }
+      }
+    }
+  ]
+}
