@@ -3,7 +3,7 @@
 Claude Code or another AI program works on your servers: it finds out why one does not start, installs a plugin, changes settings. You choose what it may
 do, see every step, and what is not known to be harmless waits for your press.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The page AI access in the account: a line to copy, a step that waits and the connected programs](art/page.webp)
 
@@ -52,15 +52,15 @@ Who may use it, the highest level, keys, limits, files that stay closed, and one
 
 You need Pterodactyl v2 with PHP 8.4, and a panel address that begins with `https`.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/aiaccess/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/aiaccess/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/aiaccess
+    blx install https://github.com/bloxent/aiaccess
 
 Then open **Admin > AI access** and switch it on.
 
@@ -163,14 +163,16 @@ shows one, such as Claude Code: over `https`, never into your own network. No st
 | Close these files too | empty | Names or paths, one in each line |
 
 Pages and sign-in are in English, Arabic, German, French, Spanish, Russian and Chinese. The panel's own activity page shows its sentences only in English; for any other language
-it needs the extension [Languages](https://github.com/byteprinthq/languages).
+it needs the extension [Languages](https://github.com/bloxent/languages).
 
-With [Plans](https://github.com/byteprinthq/plans) you decide for each server whether AI programs may work there, and how far.
+With [Plans](https://github.com/bloxent/plans) you decide for each server whether AI programs may work there, and how far.
 
 ## Remove
 
-    byp remove aiaccess   # also ends every connection and deletes the settings and the list of steps
+    blx remove aiaccess   # also ends every connection and deletes the settings and the list of steps
 
 ## License
 
 See [LICENSE](LICENSE).
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

@@ -1,6 +1,7 @@
 import './styles.css';
 import { definePterodactylExtension, http } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
+import { named } from './named';
 
 /** On the page of a server the entry is only there while AI access is switched on. One question for the whole visit. */
 function useOn() {
@@ -15,8 +16,8 @@ function useOn() {
 
 export default definePterodactylExtension({
     setup({ screens }) {
-        screens.register('account', () => import('./Account'));
-        screens.register('main', () => import('./Server'), { visible: useOn });
-        screens.register('owner', () => import('./Owner'));
+        screens.register('account', named(() => import('./Account')));
+        screens.register('main', named(() => import('./Server')), { visible: useOn });
+        screens.register('owner', named(() => import('./Owner')));
     },
 });

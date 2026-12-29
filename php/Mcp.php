@@ -244,7 +244,7 @@ final class Mcp
     /** @return array{name: string, title: string, version: string} */
     private static function server(): array
     {
-        return ['name' => 'byteprint-ai-access', 'title' => Say::name((string) config('app.name'), 60).' (Pterodactyl panel)', 'version' => '1.0.0'];
+        return ['name' => 'bloxent-ai-access', 'title' => Say::name((string) config('app.name'), 60).' (Pterodactyl panel)', 'version' => '1.0.0'];
     }
 
     private static function instructions(Gate $gate): string
